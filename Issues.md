@@ -29,3 +29,10 @@ Probably, we guess they may intend either:
 - allow the fully non-deterministic decision, or
 - let them choose either (0) or (1), in advance, and keep the same decision throughout the token contract lifetime.
 
+## Inconsistencies
+1. `decimals()`
+> Hence for compatibility reasons, decimals MUST be implemented for ERC20 compatible tokens.
+
+vs
+
+> The token MAY implement decimals() for backward compatibility with ERC20. If implemented, it MUST always return 18.
