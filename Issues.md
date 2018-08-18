@@ -6,6 +6,7 @@ We found some discrepancies between the current standard and the reference imple
 
 * https://github.com/jacquesd/ERC777/issues/56
 * https://github.com/jacquesd/ERC777/issues/57
+* https://github.com/jacquesd/ERC777/issues/58
 
 
 ## Ambiguity in standard
