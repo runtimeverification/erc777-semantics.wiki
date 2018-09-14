@@ -1,5 +1,4 @@
 
-
 ## Discrepancies between standard and reference implementation
 
 We found some discrepancies between the current standard and the reference implementation:
@@ -34,7 +33,7 @@ Probably, we guess they may intend either:
 
 #### FIXED:
 
-It turned out that the standard should have said like the following:
+It turned out that the standard authors intend (0), that is, the standard should have said as follows:
 > A token holder "MUST" authorize an already authorized operator. 
 
 > A token holder "MUST" revoke an already revoked operator. 
@@ -44,9 +43,7 @@ It turned out that the standard should have said like the following:
 
 ### Ambiguous "SHOULD" behavior of sending to a regular address that doesn't register a ERC777TokensRecipient hook
 
-Similarly, I have another question for the SHOULD behavior 
-
-In case of sending to a regular address that doesn't register a ERC777TokensRecipient hook, the nice table in (the end of) the standard says it "SHOULD accept", but it is not clear what it precisely means.
+In case of sending to a regular address that doesn't register a ERC777TokensRecipient hook, the table in (the end of) the standard says it "SHOULD accept", but it is not clear what it precisely means.
 
 Below are possible interpretations:
 - It allows each implementation can choose a fixed behavior (either accept or revert) for all such cases.
@@ -56,29 +53,37 @@ Below are possible interpretations:
 
 #### CLARIFIED:
 
-It turned out that the standard allows the full non-deterministic behavior:
+It turned out that the standard authors intend the full non-deterministic behavior.
+
+They answered:
 > all of those scenario would be acceptable
 
 
-### Ambiguity regarding the operator `0x0`
+### Ambiguities regarding the operator `0x0`
 
+Multiple ambiguous behaviors regarding the operator `0x0`.
 
 Q1. What should be `isOperatorFor(0x0, 0x0)`? true or false? Or, implementation-dependent?
 
-Based on the statement "An address MUST always be an operator for itself.", it should be true, but it may not be intuitive to have `0x0` be an operator even for itself.
+Based on the following statement in the standard, it should be `true`, but it may not be intuitive to have `0x0` be an operator even for itself.
+> An address MUST always be an operator for itself.
 
-However, one can still argue that we can simply allow the operator 0x0 be an operator for some addresses. It seems to me that there is no case where `operatorSend` (or operatorBurn/Mint) is called by the address 0x0, right? Then, even if we allow the operator 0x0 be an operator for some addresses, it might be OK. The benefit of doing this is that we can have a simpler definition of `isOperatorFor` and `authorize/revokeOperator` in the (formal) standard.
+However, one can still argue that it is OK to allow the operator 0x0 be an operator for some addresses, since there is no case where `operatorSend` (or `operatorBurn/Mint`) is called by the address 0x0. The benefit of doing this is that we can have a simpler definition of `isOperatorFor` and `authorize/revokeOperator` in the (formal) standard. Another argument for not having the special treat for the operator 0x0 is that there are other non-existing addresses that we may not want to allow to be the operator, and it is not clear why we need to treat 0x0 differently from the other non-existing addresses.
 
-Another reason for not having the special treat for the operator 0x0 is that we have other non-existing addresses that we may not want to allow to be the operator. So, the question is what makes 0x0 different from the other non-existing addresses.
+A1. ???
 
-Q2. `operatorSend(0x0, ...)` is simply an alias to `operatorSend(msg.sender, ...)`, right?
+Q2. Is `operatorSend(0x0, ...)` simply an alias to `operatorSend(msg.sender, ...)`?
+
+A2. YES
 
 Q3. What's the behavior of `authorizeOperator(0x0)` and `revokeOperator(0x0)`?
 - MUST accept
 - MUST revert
 - implementation-dependent
 
+A3. "MUST revert"
 
+Even if there is no case where the operator 0x0 calls the `operator*` functions, allowing authorize/revoke the operator 0x0 would lead to a usability issue especially when a client passes `0x0` to authorizeOperator or revokeOperator by mistake, e.g., he may pass an uninitialized variable, or a null value returned from another function due to some internal failure.
 
 
 ## Inconsistencies
