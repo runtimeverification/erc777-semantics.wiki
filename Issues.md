@@ -76,14 +76,14 @@ Q2. Is `operatorSend(0x0, ...)` simply an alias to `operatorSend(msg.sender, ...
 
 A2. YES
 
-Q3. What's the behavior of `authorizeOperator(0x0)` and `revokeOperator(0x0)`?
+Q3. What's the behavior of `authorizeOperator(0x0)` and `revokeOperator(0x0)`, among the following?
 - MUST accept
 - MUST revert
 - implementation-dependent
 
 A3. "MUST revert"
 
-Even if there is no case where the operator 0x0 calls the `operator*` functions, allowing authorize/revoke the operator 0x0 would lead to a usability issue especially when a client passes `0x0` to authorizeOperator or revokeOperator by mistake, e.g., he may pass an uninitialized variable, or a null value returned from another function due to some internal failure.
+Even if there is no case where the operator 0x0 calls the `operator*` functions, allowing authorize/revoke the operator 0x0 would lead to an usability issue especially when a client passes `0x0` to authorizeOperator or revokeOperator by mistake, for example, he may pass an uninitialized variable, or a null value returned by another function (e.g., signature computation) due to some internal failure.
 
 
 ## Inconsistencies
