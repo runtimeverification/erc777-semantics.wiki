@@ -11,6 +11,8 @@ We found some discrepancies between the current standard and the reference imple
 
 ## Ambiguity in standard
 
+### Ambiguous "MAY" behaviors of authorizing (or revoking) an already authorized (or revoked, resp.) operator
+
 The standard says:
 > A token holder MAY authorize an already authorized operator. 
 
@@ -29,6 +31,34 @@ A standard-conforming token implementation can:
 Probably, we guess they may intend either:
 - allow the fully non-deterministic decision, or
 - let them choose either (0) or (1), in advance, and keep the same decision throughout the token contract lifetime.
+
+#### FIXED:
+
+It turned out that the standard should have said like the following:
+> A token holder "MUST" authorize an already authorized operator. 
+
+> A token holder "MUST" revoke an already revoked operator. 
+
+(i.e., MUST instead of MAY)
+
+
+### Ambiguous "SHOULD" behavior of sending to a regular address that doesn't register a ERC777TokensRecipient hook
+
+Similarly, I have another question for the SHOULD behavior 
+
+In case of sending to a regular address that doesn't register a ERC777TokensRecipient hook, the nice table in (the end of) the standard says it "SHOULD accept", but it is not clear what it precisely means.
+
+Below are possible interpretations:
+- It allows each implementation can choose a fixed behavior (either accept or revert) for all such cases.
+- Or, it allows each implementation can have a finer-controlled decision, e.g., accepting for some white-listed addresses, and/or reverting for some bad (or definitely-non-existing) addresses.
+- Or, it allows a even more sophisticated policy, e.g., accepting up to N times for some set of addresses, M times for another set of addresses, etc.
+- Or, extremely, it allows any arbitrary non-deterministic decision (e.g., decision by flipping a coin).
+
+#### CLARIFIED:
+
+It turned out that the standard allows the full non-deterministic behavior:
+> all of those scenario would be acceptable
+
 
 ## Inconsistencies
 1. `decimals()`
