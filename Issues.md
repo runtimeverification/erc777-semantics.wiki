@@ -60,6 +60,27 @@ It turned out that the standard allows the full non-deterministic behavior:
 > all of those scenario would be acceptable
 
 
+### Ambiguity regarding the operator `0x0`
+
+
+Q1. What should be `isOperatorFor(0x0, 0x0)`? true or false? Or, implementation-dependent?
+
+Based on the statement "An address MUST always be an operator for itself.", it should be true, but it may not be intuitive to have `0x0` be an operator even for itself.
+
+However, one can still argue that we can simply allow the operator 0x0 be an operator for some addresses. It seems to me that there is no case where `operatorSend` (or operatorBurn/Mint) is called by the address 0x0, right? Then, even if we allow the operator 0x0 be an operator for some addresses, it might be OK. The benefit of doing this is that we can have a simpler definition of `isOperatorFor` and `authorize/revokeOperator` in the (formal) standard.
+
+Another reason for not having the special treat for the operator 0x0 is that we have other non-existing addresses that we may not want to allow to be the operator. So, the question is what makes 0x0 different from the other non-existing addresses.
+
+Q2. `operatorSend(0x0, ...)` is simply an alias to `operatorSend(msg.sender, ...)`, right?
+
+Q3. What's the behavior of `authorizeOperator(0x0)` and `revokeOperator(0x0)`?
+- MUST accept
+- MUST revert
+- implementation-dependent
+
+
+
+
 ## Inconsistencies
 1. `decimals()`
 > Hence for compatibility reasons, decimals MUST be implemented for ERC20 compatible tokens.
