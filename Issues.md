@@ -1,3 +1,4 @@
+This page describes the issues found in [ERC777 standard](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-777.md), while developing the [ERC777-K](https://github.com/runtimeverification/erc777-semantics), the formal ERC777 semantics in K Framework.
 
 ## Discrepancies between standard and reference implementation
 
